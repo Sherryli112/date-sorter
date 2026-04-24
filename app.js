@@ -59,7 +59,7 @@ async function handleFile(file) {
       return;
     }
 
-    const sorted = sortGroups(groups);
+    const sorted = sortAllEntries(groups);
     renderPreview(sorted);
     resultSection.classList.remove('hidden');
   } catch (err) {
@@ -132,6 +132,7 @@ function parseAndMergeGroups(lines) {
       const match = line.match(ENTRY_CODE_RE);
       currentGroup.entries.push({
         text: line,
+        calendarDate: currentGroup.header,
         yyyymm: match[1],
         seq: parseInt(match[2], 10)
       });
@@ -156,59 +157,47 @@ function parseAndMergeGroups(lines) {
 }
 
 // --- 排序邏輯 ---
-// 同一天內：YYYYMM 越新越前；相同則 seq 越大越前
+// 全月資料合併比較：YYYYMM 越新越前；相同則 seq 越大越前
 
-function sortGroups(groups) {
-  return groups.map(group => ({
-    ...group,
-    entries: [...group.entries].sort((a, b) => {
-      if (b.yyyymm !== a.yyyymm) return b.yyyymm.localeCompare(a.yyyymm);
-      return b.seq - a.seq;
-    })
-  }));
+function sortAllEntries(groups) {
+  const all = groups.flatMap(g => g.entries);
+  return all.sort((a, b) => {
+    if (b.yyyymm !== a.yyyymm) return b.yyyymm.localeCompare(a.yyyymm);
+    return b.seq - a.seq;
+  });
 }
 
 // --- 渲染預覽 ---
 
-function getWeekday(dateKey) {
-  const y = parseInt(dateKey.slice(0, 4));
-  const m = parseInt(dateKey.slice(4, 6)) - 1;
-  const d = parseInt(dateKey.slice(6, 8));
-  return `星期${WEEKDAYS[new Date(y, m, d).getDay()]}`;
-}
-
-function renderPreview(groups) {
+function renderPreview(entries) {
   previewContent.innerHTML = '';
 
-  for (const group of groups) {
-    const section = document.createElement('div');
-    section.className = 'date-group';
+  const table = document.createElement('table');
+  table.className = 'entry-table';
 
-    const header = document.createElement('div');
-    header.className = 'date-header';
-    header.innerHTML = `
-      <span class="date-title">${group.header}</span>
-      <span class="weekday">${getWeekday(group.dateKey)}</span>
+  const thead = document.createElement('thead');
+  thead.innerHTML = `
+    <tr>
+      <th>#</th>
+      <th>保養日期</th>
+      <th>項目內容</th>
+    </tr>
+  `;
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  entries.forEach((entry, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="rank">${i + 1}</td>
+      <td class="cal-date">${entry.calendarDate}</td>
+      <td class="entry-text">${entry.text}</td>
     `;
-    section.appendChild(header);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
 
-    if (group.entries.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'entry';
-      empty.style.color = '#aaa';
-      empty.textContent = '（無可辨識的項目）';
-      section.appendChild(empty);
-    } else {
-      for (const entry of group.entries) {
-        const row = document.createElement('div');
-        row.className = 'entry';
-        row.textContent = entry.text;
-        section.appendChild(row);
-      }
-    }
-
-    previewContent.appendChild(section);
-  }
+  previewContent.appendChild(table);
 }
 
 // --- 匯出 PDF ---
