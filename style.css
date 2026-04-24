@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Microsoft JhengHei', '微軟正黑體', Arial, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 32px;
+  font-size: 0.95rem;
+}
+
+/* Drop Zone */
+.drop-zone {
+  background: #fff;
+  border: 2px dashed #4a90d9;
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  margin-bottom: 20px;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  background: #eef5ff;
+  border-color: #1d6fc4;
+}
+
+.drop-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.drop-zone p {
+  font-size: 1.05rem;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.drop-zone span {
+  display: block;
+  color: #999;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.drop-zone button {
+  background: #4a90d9;
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.drop-zone button:hover {
+  background: #1d6fc4;
+}
+
+/* Error */
+.error-msg {
+  background: #fff3f3;
+  border: 1px solid #e88;
+  color: #c0392b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  font-size: 1rem;
+  color: #555;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #ddd;
+  border-top-color: #4a90d9;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Result Section */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.result-header h2 {
+  font-size: 1.2rem;
+  color: #1a1a2e;
+}
+
+#export-btn {
+  background: #27ae60;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+#export-btn:hover {
+  background: #1e8449;
+}
+
+/* Preview Content */
+.preview-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.date-group {
+  margin-bottom: 24px;
+}
+
+.date-header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.date-title {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.weekday {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.entry {
+  padding: 7px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #222;
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entry:hover {
+  background: #f8f9ff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* PDF export styles */
+@media print {
+  body { background: #fff; padding: 0; }
+  .drop-zone, .result-header, h1, .subtitle { display: none; }
+  .preview-content { box-shadow: none; padding: 0; }
+}

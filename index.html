@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合約保養排序工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>合約保養排序工具</h1>
+    <p class="subtitle">上傳 PDF 後，系統將依照編號日期自動排序並提供下載</p>
+
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-icon">📄</div>
+      <p>將 PDF 檔案拖曳至此</p>
+      <span>或</span>
+      <button id="browse-btn" type="button">選擇檔案</button>
+      <input type="file" id="file-input" accept=".pdf" hidden>
+    </div>
+
+    <div id="error-msg" class="error-msg hidden"></div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>處理中...</span>
+    </div>
+
+    <div id="result-section" class="hidden">
+      <div class="result-header">
+        <h2>排序結果預覽</h2>
+        <button id="export-btn" type="button">⬇ 匯出 PDF</button>
+      </div>
+      <div id="preview-content" class="preview-content"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
